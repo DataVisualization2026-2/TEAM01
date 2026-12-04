@@ -15,6 +15,8 @@
       --accent-soft: #eff6ff;
       --emerald: #047857;
       --emerald-soft: #ecfdf5;
+      --amber: #b45309;
+      --amber-soft: #fffbeb;
     }
 
     * {
@@ -93,6 +95,12 @@
       color: var(--emerald);
     }
 
+    .btn.original {
+      background: var(--amber-soft);
+      border-color: #fcd34d;
+      color: var(--amber);
+    }
+
     h1 {
       margin: 0;
       font-size: 1.45rem;
@@ -151,13 +159,15 @@
         <a class="btn" id="portalLink" href="#">전체 시연 포털(admin_main)</a>
       </div>
       <h1 id="pageTitle">팀 과제 제출물 연결</h1>
-      <p class="desc"><code>./submit/index.html</code> 및 <code>./submit/</code> 하위 리소스를 실행합니다.</p>
+      <p class="desc"><code>./submit/index.html</code> 실행물과 <code>./Original/</code> 원본 코드를 함께 관리합니다.</p>
 
       <nav class="menu-row" aria-label="제출 및 이동 메뉴">
         <a class="btn primary" href="./submit/index.html">제출물 실행 (./submit/index.html)</a>
-        <a class="btn upload" id="uploadSubmitLink" href="#" target="_blank" rel="noopener noreferrer">저장소에 올리기 (submit 폴더)</a>
+        <a class="btn upload" id="uploadSubmitLink" href="#" target="_blank" rel="noopener noreferrer">제출물 올리기 (submit 폴더)</a>
+        <a class="btn original" id="uploadOriginalLink" href="#" target="_blank" rel="noopener noreferrer">원본올리기 (Original 디렉토리)</a>
         <a class="btn" id="newSubmitFileLink" href="#" target="_blank" rel="noopener noreferrer">submit/index.html 새 파일</a>
         <a class="btn" id="submitFolderLink" href="#" target="_blank" rel="noopener noreferrer">submit 폴더 보기</a>
+        <a class="btn" id="originalFolderLink" href="#" target="_blank" rel="noopener noreferrer">Original 폴더 보기</a>
         <a class="btn" id="repoRootLink" href="#" target="_blank" rel="noopener noreferrer">저장소 루트</a>
       </nav>
     </div>
@@ -168,9 +178,9 @@
       <section class="card">
         <h2>제출 방법 안내</h2>
         <p>
-          상단의 <strong>저장소에 올리기 (submit 폴더)</strong>를 누르면 저장소의 <code>submit</code> 디렉토리 경로로 파일 업로드 화면이 열립니다.
-          이곳에 <code>index.html</code>과 함께 이미지, CSS, JS, 데이터 등 리소스 파일을 올려 주세요.
-          리소스 경로는 <code>./submit/index.html</code> 기준 상대 경로(예: <code>./style.css</code>, <code>./assets/img.png</code>)로 작성하면 됩니다.
+          <strong>제출물 올리기 (submit 폴더)</strong>에는 GitHub Pages에서 실행할 <code>index.html</code> 및 정적 리소스(빌드된 결과물 등)를 올리고,
+          <strong>원본올리기 (Original 디렉토리)</strong>에는 React나 Flask 등으로 작성한 원본 소스 파일·폴더를 올려 주세요.
+          <code>./submit/index.html</code> 안의 리소스 경로는 <code>./style.css</code>, <code>./assets/img.png</code>처럼 상대 경로로 작성합니다.
         </p>
       </section>
 
@@ -205,8 +215,10 @@
       document.getElementById("portalLink").href = `https://${orgLower}.github.io/${ADMIN_REPO}/`;
 
       document.getElementById("uploadSubmitLink").href = `${repoBaseUrl}/upload/${BRANCH_NAME}/submit`;
+      document.getElementById("uploadOriginalLink").href = `${repoBaseUrl}/upload/${BRANCH_NAME}/Original`;
       document.getElementById("newSubmitFileLink").href = `${repoBaseUrl}/new/${BRANCH_NAME}/submit`;
       document.getElementById("submitFolderLink").href = `${repoBaseUrl}/tree/${BRANCH_NAME}/submit`;
+      document.getElementById("originalFolderLink").href = `${repoBaseUrl}/tree/${BRANCH_NAME}/Original`;
       document.getElementById("repoRootLink").href = repoBaseUrl;
 
       const statusEl = document.getElementById("submitStatus");
@@ -215,7 +227,7 @@
         if (res.ok) {
           statusEl.textContent = "확인됨: ./submit/index.html이 연결되어 있습니다.";
         } else {
-          statusEl.textContent = "아직 ./submit/index.html이 없습니다. '저장소에 올리기 (submit 폴더)'를 눌러 파일들을 올려 주세요.";
+          statusEl.textContent = "아직 ./submit/index.html이 없습니다. '제출물 올리기 (submit 폴더)'를 눌러 파일들을 올려 주세요.";
         }
       } catch (e) {
         statusEl.textContent = "./submit/index.html 상태를 확인하려면 GitHub Pages 주소로 접속해 주세요.";
