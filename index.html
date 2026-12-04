@@ -3,18 +3,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>데이터 시각화 팀 과제 시연</title>
+  <title>팀 과제 홈페이지 예제</title>
   <style>
     :root {
       --bg: #f6f8fb;
       --card: #ffffff;
-      --text: #182230;
-      --muted: #5b687a;
+      --text: #0f172a;
+      --muted: #64748b;
       --line: #e2e8f0;
       --accent: #2563eb;
       --accent-soft: #eff6ff;
-      --ok: #0f766e;
-      --warn: #b45309;
     }
 
     * {
@@ -26,7 +24,7 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans KR", sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.5;
+      line-height: 1.6;
     }
 
     header {
@@ -36,32 +34,75 @@
     }
 
     .wrap {
-      max-width: 1120px;
+      max-width: 980px;
       margin: 0 auto;
     }
 
-    .header-top {
+    .nav-bar {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
       gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      padding: 7px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--text);
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .btn.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
     }
 
     h1 {
       margin: 0;
-      font-size: 1.35rem;
+      font-size: 1.5rem;
     }
 
-    .subtitle {
-      margin: 4px 0 0;
+    .lead {
+      margin: 6px 0 0;
       color: var(--muted);
-      font-size: 0.92rem;
+      font-size: 0.95rem;
+    }
+
+    main {
+      padding: 24px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 18px;
+    }
+
+    .card h2 {
+      margin: 0 0 10px;
+      font-size: 1.1rem;
     }
 
     .badge {
       display: inline-block;
-      padding: 4px 10px;
+      padding: 3px 9px;
       border-radius: 999px;
       font-size: 0.8rem;
       font-weight: 600;
@@ -69,240 +110,84 @@
       color: var(--accent);
     }
 
-    main {
-      padding: 24px;
-    }
-
-    .toolbar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      align-items: center;
-      margin-bottom: 20px;
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 14px 16px;
-    }
-
-    .toolbar label {
-      font-size: 0.9rem;
-      color: var(--muted);
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    select, button {
-      font: inherit;
-      border: 1px solid var(--line);
+    .sample-img {
+      max-width: 100%;
+      height: auto;
       border-radius: 8px;
-      padding: 7px 12px;
-      background: #fff;
-      color: var(--text);
-      cursor: pointer;
-    }
-
-    button.primary {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #fff;
-      font-weight: 600;
-    }
-
-    .kpis {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-      gap: 14px;
-      margin-bottom: 20px;
-    }
-
-    .card {
-      background: var(--card);
       border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 16px 18px;
+      display: none;
+      margin-top: 10px;
     }
 
-    .kpi-label {
-      font-size: 0.82rem;
-      color: var(--muted);
+    code {
+      background: #f1f5f9;
+      padding: 2px 6px;
+      border-radius: 5px;
+      font-size: 0.88em;
     }
 
-    .kpi-value {
-      margin-top: 6px;
-      font-size: 1.45rem;
-      font-weight: 700;
-    }
-
-    .grid-2 {
-      display: grid;
-      grid-template-columns: 1.4fr 1fr;
-      gap: 16px;
-      margin-bottom: 20px;
-    }
-
-    @media (max-width: 860px) {
-      .grid-2 {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .card h2 {
-      margin: 0 0 12px;
-      font-size: 1.02rem;
-    }
-
-    canvas {
-      width: 100%;
-      height: 300px;
-      display: block;
-    }
-
-    .status {
-      font-size: 0.88rem;
-      color: var(--muted);
-      margin-top: 8px;
-    }
-
-    .status.ok {
-      color: var(--ok);
-    }
-
-    .status.warn {
-      color: var(--warn);
-    }
-
-    .table-wrap {
-      overflow-x: auto;
-      max-height: 380px;
-      border: 1px solid var(--line);
-      border-radius: 10px;
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.9rem;
-    }
-
-    th, td {
-      padding: 9px 12px;
-      border-bottom: 1px solid var(--line);
-      text-align: left;
-      white-space: nowrap;
-    }
-
-    th {
-      position: sticky;
-      top: 0;
-      background: #f8fafc;
-      font-weight: 600;
-    }
-
-    tr:last-child td {
-      border-bottom: none;
+    ul {
+      margin: 8px 0 0;
+      padding-left: 20px;
     }
   </style>
 </head>
 <body>
   <header>
     <div class="wrap">
-      <div class="header-top">
-        <div>
-          <h1 id="pageTitle">홈페이지 데이터 시각화 시연</h1>
-          <p class="subtitle" id="pageSubtitle">저장소의 data.csv(또는 ./data/data.csv) 파일을 자동으로 읽어 시각화합니다.</p>
+      <div class="nav-bar">
+        <span class="badge" id="repoBadge">TEAM</span>
+        <div class="nav-links">
+          <a class="btn primary" id="portalLink" href="#">전체 시연 포털(admin_main)</a>
+          <a class="btn" id="repoLink" href="#" target="_blank" rel="noopener noreferrer">이 팀 레포지토리 열기</a>
         </div>
-        <span class="badge" id="repoBadge">GitHub Pages</span>
       </div>
+      <h1 id="pageTitle">팀 과제 홈페이지</h1>
+      <p class="lead" id="pageDesc">이 저장소의 index.html과 리소스 파일이 GitHub Pages에서 연결되어 구동됩니다.</p>
     </div>
   </header>
 
   <main>
     <div class="wrap">
-      <div class="toolbar">
-        <label>
-          항목(X/카테고리):
-          <select id="catSelect"></select>
-        </label>
-        <label>
-          값(Y/수치):
-          <select id="valSelect"></select>
-        </label>
-        <label>
-          차트 유형:
-          <select id="chartType">
-            <option value="bar">막대 차트</option>
-            <option value="line">선 차트</option>
-          </select>
-        </label>
-        <button class="primary" id="reloadBtn" type="button">데이터 다시 불러오기</button>
-      </div>
-
-      <section class="kpis">
-        <div class="card">
-          <div class="kpi-label">전체 행 수</div>
-          <div class="kpi-value" id="kpiRows">-</div>
-        </div>
-        <div class="card">
-          <div class="kpi-label">컬럼 수</div>
-          <div class="kpi-value" id="kpiCols">-</div>
-        </div>
-        <div class="card">
-          <div class="kpi-label">선택 수치 합계</div>
-          <div class="kpi-value" id="kpiSum">-</div>
-        </div>
-        <div class="card">
-          <div class="kpi-label">선택 수치 평균</div>
-          <div class="kpi-value" id="kpiAvg">-</div>
-        </div>
-      </section>
-
-      <section class="grid-2">
-        <div class="card">
-          <h2>데이터 차트</h2>
-          <canvas id="chartCanvas" width="640" height="300"></canvas>
-          <div class="status" id="statusMsg">데이터 로딩 대기 중...</div>
-        </div>
-        <div class="card">
-          <h2>상위 항목 요약</h2>
-          <div class="table-wrap" style="max-height: 332px;">
-            <table>
-              <thead>
-                <tr>
-                  <th>항목</th>
-                  <th>합계</th>
-                </tr>
-              </thead>
-              <tbody id="summaryBody"></tbody>
-            </table>
-          </div>
-        </div>
+      <section class="card">
+        <h2>팀 소개 및 과제 요약</h2>
+        <p id="teamSummary">
+          여기에 우리 팀의 주제, 데이터 출처, 주요 시각화 내용을 작성하세요.
+          저장소에 올린 이미지, CSS, JS, CSV/JSON 파일은 <code>./</code>로 시작하는 상대 경로로 연결하면 됩니다.
+        </p>
       </section>
 
       <section class="card">
-        <h2>원본 데이터 미리보기 (최대 100행)</h2>
-        <div class="table-wrap">
-          <table>
-            <thead id="rawHead"></thead>
-            <tbody id="rawBody"></tbody>
-          </table>
-        </div>
+        <h2>제출 리소스 연결 예시</h2>
+        <p>
+          예시로 같은 폴더(또는 <code>./assets/sample.png</code>)에 이미지를 올리면 아래 영역에 자동으로 표시됩니다.
+          이미지가 아직 없으면 안내 문구만 보입니다.
+        </p>
+        <p id="imgNotice" class="lead">현재 표시할 샘플 이미지(<code>./sample.png</code>)가 없습니다.</p>
+        <img id="sampleImg" class="sample-img" src="./sample.png" alt="팀 제출 리소스 예시 이미지" />
+      </section>
+
+      <section class="card">
+        <h2>리소스 파일 경로 규칙</h2>
+        <ul>
+          <li>시작 파일 이름은 <code>index.html</code>로 유지합니다.</li>
+          <li>파일을 불러올 때는 <code>/style.css</code> 대신 <code>./style.css</code>, <code>./assets/chart.png</code>처럼 상대 경로를 사용합니다.</li>
+          <li>파일을 올린 뒤에는 각 저장소의 <strong>Settings &gt; Pages</strong>가 <code>main</code> 브랜치 기준으로 켜져 있는지 확인합니다.</li>
+        </ul>
       </section>
     </div>
   </main>
 
   <script>
-    // 필요하면 팀별 제목/설명을 아래 값만 바꿔서 쓰세요.
-    const CONFIG = {
-      title: "",       // 비워두면 저장소 이름(예: TEAM01)으로 자동 표시
-      subtitle: "팀에서 제출한 CSV 데이터 기반 시각화 시연 페이지"
+    const ORG_NAME = "DataVisualization2026-2";
+    const ADMIN_REPO = "admin_main";
+
+    // 필요하면 팀별 제목/설명/요약을 아래 값으로 수정하세요.
+    const TEAM_INFO = {
+      title: "",
+      desc: "팀 저장소(index.html)와 리소스가 연결된 시연 페이지입니다.",
+      summary: "여기에 우리 팀의 주제와 시각화 결과를 정리해 주세요."
     };
-
-    const CANDIDATE_PATHS = ["./data.csv", "./data/data.csv"];
-
-    let headers = [];
-    let rows = [];
 
     function detectRepoName() {
       const parts = window.location.pathname.split("/").filter(Boolean);
@@ -312,298 +197,24 @@
       return parts[parts.length - 1] || "TEAM";
     }
 
-    function parseCSV(text) {
-      const clean = text.replace(/^\uFEFF/, "").trim();
-      if (!clean) return { headers: [], rows: [] };
-
-      const lines = [];
-      let current = "";
-      let inQuotes = false;
-
-      for (let i = 0; i < clean.length; i++) {
-        const ch = clean[i];
-        const next = clean[i + 1];
-        if (ch === '"') {
-          if (inQuotes && next === '"') {
-            current += '"';
-            i++;
-          } else {
-            inQuotes = !inQuotes;
-          }
-        } else if ((ch === "\n" || ch === "\r") && !inQuotes) {
-          if (ch === "\r" && next === "\n") i++;
-          lines.push(current);
-          current = "";
-        } else {
-          current += ch;
-        }
-      }
-      if (current.length > 0) lines.push(current);
-
-      const splitRow = (line) => {
-        const out = [];
-        let cell = "";
-        let quoted = false;
-        for (let i = 0; i < line.length; i++) {
-          const ch = line[i];
-          const next = line[i + 1];
-          if (ch === '"') {
-            if (quoted && next === '"') {
-              cell += '"';
-              i++;
-            } else {
-              quoted = !quoted;
-            }
-          } else if (ch === "," && !quoted) {
-            out.push(cell.trim());
-            cell = "";
-          } else {
-            cell += ch;
-          }
-        }
-        out.push(cell.trim());
-        return out;
-      };
-
-      const parsedHeaders = splitRow(lines[0]);
-      const parsedRows = lines.slice(1).filter(l => l.trim() !== "").map(line => {
-        const cells = splitRow(line);
-        const obj = {};
-        parsedHeaders.forEach((h, idx) => {
-          obj[h] = cells[idx] ?? "";
-        });
-        return obj;
-      });
-
-      return { headers: parsedHeaders, rows: parsedRows };
-    }
-
-    function toNumber(val) {
-      if (val === null || val === undefined) return NaN;
-      const cleaned = String(val).replace(/,/g, "").trim();
-      if (cleaned === "") return NaN;
-      const num = Number(cleaned);
-      return Number.isFinite(num) ? num : NaN;
-    }
-
-    function populateSelectors() {
-      const catSelect = document.getElementById("catSelect");
-      const valSelect = document.getElementById("valSelect");
-
-      catSelect.innerHTML = "";
-      valSelect.innerHTML = "";
-
-      headers.forEach((h, idx) => {
-        const opt1 = document.createElement("option");
-        opt1.value = h;
-        opt1.textContent = h;
-        if (idx === 0) opt1.selected = true;
-        catSelect.appendChild(opt1);
-
-        const opt2 = document.createElement("option");
-        opt2.value = h;
-        opt2.textContent = h;
-        valSelect.appendChild(opt2);
-      });
-
-      const numericCol = headers.find(h => rows.some(r => !Number.isNaN(toNumber(r[h]))));
-      if (numericCol) {
-        valSelect.value = numericCol;
-      } else if (headers.length > 1) {
-        valSelect.selectedIndex = 1;
-      }
-    }
-
-    function renderAll() {
-      const catCol = document.getElementById("catSelect").value;
-      const valCol = document.getElementById("valSelect").value;
-      const chartType = document.getElementById("chartType").value;
-
-      document.getElementById("kpiRows").textContent = rows.length.toLocaleString();
-      document.getElementById("kpiCols").textContent = headers.length.toLocaleString();
-
-      const grouped = new Map();
-      let totalSum = 0;
-      let validCount = 0;
-
-      rows.forEach((r, idx) => {
-        const label = String(r[catCol] || `항목 ${idx + 1}`);
-        const num = toNumber(r[valCol]);
-        const addVal = Number.isNaN(num) ? 0 : num;
-        if (!Number.isNaN(num)) {
-          totalSum += num;
-          validCount++;
-        }
-        grouped.set(label, (grouped.get(label) || 0) + addVal);
-      });
-
-      const avgVal = validCount > 0 ? totalSum / validCount : 0;
-      document.getElementById("kpiSum").textContent = totalSum.toLocaleString(undefined, { maximumFractionDigits: 2 });
-      document.getElementById("kpiAvg").textContent = avgVal.toLocaleString(undefined, { maximumFractionDigits: 2 });
-
-      const summaryList = Array.from(grouped.entries()).sort((a, b) => b[1] - a[1]);
-      const summaryBody = document.getElementById("summaryBody");
-      summaryBody.innerHTML = "";
-      summaryList.slice(0, 20).forEach(([k, v]) => {
-        const tr = document.createElement("tr");
-        tr.innerHTML = `<td>${escapeHtml(k)}</td><td>${v.toLocaleString(undefined, { maximumFractionDigits: 2 })}</td>`;
-        summaryBody.appendChild(tr);
-      });
-
-      renderChart(summaryList.slice(0, 15), chartType);
-      renderRawTable();
-    }
-
-    function escapeHtml(str) {
-      return String(str)
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
-    }
-
-    function renderChart(items, type) {
-      const canvas = document.getElementById("chartCanvas");
-      const ctx = canvas.getContext("2d");
-      const w = canvas.width;
-      const h = canvas.height;
-
-      ctx.clearRect(0, 0, w, h);
-
-      const pad = { top: 24, right: 20, bottom: 56, left: 64 };
-      const plotW = w - pad.left - pad.right;
-      const plotH = h - pad.top - pad.bottom;
-
-      ctx.strokeStyle = "#cbd5e1";
-      ctx.lineWidth = 1;
-      ctx.beginPath();
-      ctx.moveTo(pad.left, pad.top);
-      ctx.lineTo(pad.left, pad.top + plotH);
-      ctx.lineTo(pad.left + plotW, pad.top + plotH);
-      ctx.stroke();
-
-      if (!items.length) return;
-
-      const maxVal = Math.max(...items.map(d => d[1]), 1);
-
-      ctx.fillStyle = "#475569";
-      ctx.font = "12px sans-serif";
-      ctx.textAlign = "right";
-      ctx.textBaseline = "middle";
-      for (let i = 0; i <= 4; i++) {
-        const ratio = i / 4;
-        const y = pad.top + plotH - plotH * ratio;
-        const tick = (maxVal * ratio).toLocaleString(undefined, { maximumFractionDigits: 1 });
-        ctx.fillText(tick, pad.left - 8, y);
-      }
-
-      const step = plotW / items.length;
-      const barW = Math.max(12, Math.min(44, step * 0.6));
-
-      items.forEach(([label, val], idx) => {
-        const cx = pad.left + step * idx + step / 2;
-        const barH = (val / maxVal) * plotH;
-        const y = pad.top + plotH - barH;
-
-        if (type === "bar") {
-          ctx.fillStyle = "#2563eb";
-          ctx.fillRect(cx - barW / 2, y, barW, barH);
-        }
-
-        ctx.fillStyle = "#334155";
-        ctx.font = "11px sans-serif";
-        ctx.textAlign = "center";
-        ctx.textBaseline = "top";
-        const shortLabel = label.length > 9 ? label.slice(0, 9) + "…" : label;
-        ctx.fillText(shortLabel, cx, pad.top + plotH + 8);
-      });
-
-      if (type === "line") {
-        ctx.strokeStyle = "#2563eb";
-        ctx.lineWidth = 2.5;
-        ctx.beginPath();
-        items.forEach(([, val], idx) => {
-          const cx = pad.left + step * idx + step / 2;
-          const cy = pad.top + plotH - (val / maxVal) * plotH;
-          if (idx === 0) ctx.moveTo(cx, cy);
-          else ctx.lineTo(cx, cy);
-        });
-        ctx.stroke();
-
-        ctx.fillStyle = "#2563eb";
-        items.forEach(([, val], idx) => {
-          const cx = pad.left + step * idx + step / 2;
-          const cy = pad.top + plotH - (val / maxVal) * plotH;
-          ctx.beginPath();
-          ctx.arc(cx, cy, 4, 0, Math.PI * 2);
-          ctx.fill();
-        });
-      }
-    }
-
-    function renderRawTable() {
-      const rawHead = document.getElementById("rawHead");
-      const rawBody = document.getElementById("rawBody");
-
-      rawHead.innerHTML = "<tr>" + headers.map(h => `<th>${escapeHtml(h)}</th>`).join("") + "</tr>";
-      rawBody.innerHTML = "";
-
-      rows.slice(0, 100).forEach(r => {
-        const tr = document.createElement("tr");
-        tr.innerHTML = headers.map(h => `<td>${escapeHtml(r[h] ?? "")}</td>`).join("");
-        rawBody.appendChild(tr);
-      });
-    }
-
-    async function loadDataset() {
-      const statusEl = document.getElementById("statusMsg");
-      statusEl.className = "status";
-      statusEl.textContent = "CSV 파일을 불러오는 중...";
-
-      for (const path of CANDIDATE_PATHS) {
-        try {
-          const res = await fetch(`${path}?v=${Date.now()}`);
-          if (!res.ok) continue;
-          const text = await res.text();
-          const parsed = parseCSV(text);
-          if (parsed.headers.length > 0) {
-            headers = parsed.headers;
-            rows = parsed.rows;
-            populateSelectors();
-            renderAll();
-            statusEl.className = "status ok";
-            statusEl.textContent = `불러오기 완료: ${path} (${rows.length}행)`;
-            return;
-          }
-        } catch (err) {
-          // 다음 후보 경로 시도
-        }
-      }
-
-      headers = ["항목", "값"];
-      rows = [
-        { "항목": "샘플 A", "값": "120" },
-        { "항목": "샘플 B", "값": "85" },
-        { "항목": "샘플 C", "값": "150" }
-      ];
-      populateSelectors();
-      renderAll();
-      statusEl.className = "status warn";
-      statusEl.textContent = "data.csv 파일을 찾지 못해 샘플 데이터를 표시 중입니다. 저장소에 data.csv(또는 ./data/data.csv)를 올려 주세요.";
-    }
-
     (function init() {
       const repoName = detectRepoName();
+      const orgLower = ORG_NAME.toLowerCase();
+
       document.getElementById("repoBadge").textContent = repoName;
-      document.getElementById("pageTitle").textContent = CONFIG.title || `${repoName} 홈페이지 시연`;
-      document.getElementById("pageSubtitle").textContent = CONFIG.subtitle;
+      document.getElementById("pageTitle").textContent = TEAM_INFO.title || `${repoName} 과제 홈페이지`;
+      document.getElementById("pageDesc").textContent = TEAM_INFO.desc;
+      document.getElementById("teamSummary").textContent = TEAM_INFO.summary;
 
-      document.getElementById("catSelect").addEventListener("change", renderAll);
-      document.getElementById("valSelect").addEventListener("change", renderAll);
-      document.getElementById("chartType").addEventListener("change", renderAll);
-      document.getElementById("reloadBtn").addEventListener("click", loadDataset);
+      document.getElementById("portalLink").href = `https://${orgLower}.github.io/${ADMIN_REPO}/`;
+      document.getElementById("repoLink").href = `https://github.com/${ORG_NAME}/${repoName}`;
 
-      loadDataset();
+      const img = document.getElementById("sampleImg");
+      const notice = document.getElementById("imgNotice");
+      img.addEventListener("load", () => {
+        img.style.display = "block";
+        notice.style.display = "none";
+      });
     })();
   </script>
 </body>
